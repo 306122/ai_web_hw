@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram 風格卡片 - AI 作業</title>
+    <style>
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            width: 350px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* 頭部區域 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 2px; /* 模擬彩虹框 */
+            margin-right: 10px;
+        }
+        
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            background-color: #ddd;
+            border-radius: 50%;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+        
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .username {
+            font-weight: 600;
+            font-size: 14px;
+            color: #262626;
+            flex-grow: 1;
+        }
+
+        .more-options {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 圖片區域 */
+        .card-image {
+            width: 100%;
+            height: 350px;
+            background-color: #efefef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 20px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 互動按鈕區 */
+        .card-actions {
+            padding: 10px 14px;
+            font-size: 24px;
+        }
+
+        .action-icon {
+            margin-right: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #262626;
+        }
+        
+        .action-icon:hover { opacity: 0.6; }
+
+        /* 內容區 */
+        .card-content {
+            padding: 0 14px 14px 14px;
+        }
+
+        .likes {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .caption {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .caption span {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .hashtags {
+            color: #00376b;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .time {
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="avatar">
+                <div class="avatar-inner">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                </div>
+            </div>
+            <div class="username">ai_learner_2025</div>
+            <div class="more-options">•••</div>
+        </div>
+
+        <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop" alt="AI Art">
+        </div>
+
+        <div class="card-actions">
+            <span class="action-icon">♡</span>
+            <span class="action-icon">💬</span>
+            <span class="action-icon">➤</span>
+        </div>
+
+        <div class="card-content">
+            <div class="likes">1,024 個讚</div>
+            <div class="caption">
+                <span>ai_learner_2025</span>
+                這就是 AI 時代的生產力！只用了幾秒鐘就生成了這個網頁版型。 🚀
+                <span class="hashtags">#AI學習 #網頁設計 #Gemini #Homework</span>
+            </div>
+            <span class="time">2小時前</span>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>貪食蛇</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 2px solid #555;
+            background-color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+        h1 { margin-bottom: 10px; }
+        .score { font-size: 1.2rem; margin-bottom: 10px; }
+        .instruction { font-size: 0.9rem; color: #aaa; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>貪食蛇 Lite</h1>
+    <div class="score">得分: <span id="score">0</span></div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="instruction">使用鍵盤「上、下、左、右」控制方向</div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+
+        // 遊戲設定
+        const boxSize = 20; // 格子大小
+        const canvasSize = 400;
+        let score = 0;
+        
+        // 蛇的初始狀態
+        let snake = [];
+        snake[0] = { x: 10 * boxSize, y: 10 * boxSize };
+        snake[1] = { x: 9 * boxSize, y: 10 * boxSize };
+        snake[2] = { x: 8 * boxSize, y: 10 * boxSize };
+
+        // 食物位置
+        let food = {
+            x: Math.floor(Math.random() * (canvasSize / boxSize)) * boxSize,
+            y: Math.floor(Math.random() * (canvasSize / boxSize)) * boxSize
+        };
+
+        let d = "RIGHT"; // 初始方向
+
+        // 監聽鍵盤事件
+        document.addEventListener("keydown", direction);
+
+        function direction(event) {
+            let key = event.keyCode;
+            if (key == 37 && d != "RIGHT") d = "LEFT";
+            else if (key == 38 && d != "DOWN") d = "UP";
+            else if (key == 39 && d != "LEFT") d = "RIGHT";
+            else if (key == 40 && d != "UP") d = "DOWN";
+        }
+
+        // 碰撞檢測
+        function collision(head, array) {
+            for (let i = 0; i < array.length; i++) {
+                if (head.x == array[i].x && head.y == array[i].y) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // 繪圖與邏輯函數
+        function draw() {
+            ctx.fillStyle = "#000";
+            ctx.fillRect(0, 0, canvasSize, canvasSize);
+
+            // 畫蛇
+            for (let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = (i == 0) ? "#4CAF50" : "#81C784"; // 頭是深綠，身體淺綠
+                ctx.fillRect(snake[i].x, snake[i].y, boxSize, boxSize);
+                
+                ctx.strokeStyle = "#000";
+                ctx.strokeRect(snake[i].x, snake[i].y, boxSize, boxSize);
+            }
+
+            // 畫食物
+            ctx.fillStyle = "#FF5252";
+            ctx.fillRect(food.x, food.y, boxSize, boxSize);
+
+            // 蛇頭目前位置
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            // 移動方向
+            if (d == "LEFT") snakeX -= boxSize;
+            if (d == "UP") snakeY -= boxSize;
+            if (d == "RIGHT") snakeX += boxSize;
+            if (d == "DOWN") snakeY += boxSize;
+
+            // 吃到食物
+            if (snakeX == food.x && snakeY == food.y) {
+                score += 10;
+                scoreElement.innerText = score;
+                food = {
+                    x: Math.floor(Math.random() * (canvasSize / boxSize)) * boxSize,
+                    y: Math.floor(Math.random() * (canvasSize / boxSize)) * boxSize
+                };
+            } else {
+                // 沒吃到移除尾巴
+                snake.pop();
+            }
+
+            // 新的頭
+            let newHead = { x: snakeX, y: snakeY };
+
+            // 遊戲結束判定 (撞牆或撞自己)
+            if (snakeX < 0 || snakeX >= canvasSize || snakeY < 0 || snakeY >= canvasSize || collision(newHead, snake)) {
+                clearInterval(game);
+                alert("遊戲結束！ 你的得分是: " + score);
+                location.reload(); // 重新整理頁面
+            }
+
+            snake.unshift(newHead);
+        }
+
+        let game = setInterval(draw, 100); // 每100毫秒更新一次畫面
+    </script>
+</body>
+</html>
